@@ -18,21 +18,21 @@ channels:
     description: Product lifecycle and price changes published by Product Catalog.
     messages:
       productAdded:
-        $ref: "./messages.yml#/components/messages/ProductAddedEvent"
+        $ref: "./messages_choreography.yml#/components/messages/ProductAddedEvent"
       productListed:
-        $ref: "./messages.yml#/components/messages/ProductListedEvent"
+        $ref: "./messages_choreography.yml#/components/messages/ProductListedEvent"
       productDelisted:
-        $ref: "./messages.yml#/components/messages/ProductDelistedEvent"
+        $ref: "./messages_choreography.yml#/components/messages/ProductDelistedEvent"
       productPriceChanged:
-        $ref: "./messages.yml#/components/messages/ProductPriceChangedEvent"
+        $ref: "./messages_choreography.yml#/components/messages/ProductPriceChangedEvent"
       productPriceChangedV2:
-        $ref: "./messages.yml#/components/messages/ProductPriceChangedEventV2"
+        $ref: "./messages_choreography.yml#/components/messages/ProductPriceChangedEventV2"
       productPlacedOnSale:
-        $ref: "./messages.yml#/components/messages/ProductPlacedOnSaleEvent"
+        $ref: "./messages_choreography.yml#/components/messages/ProductPlacedOnSaleEvent"
       productRestocked:
-        $ref: "./messages.yml#/components/messages/ProductRestockedEvent"
+        $ref: "./messages_choreography.yml#/components/messages/ProductRestockedEvent"
       productSoldOut:
-        $ref: "./messages.yml#/components/messages/ProductSoldOutEvent"
+        $ref: "./messages_choreography.yml#/components/messages/ProductSoldOutEvent"
     bindings:
       kafka:
         topic: product-catalog.product.events
@@ -48,7 +48,7 @@ channels:
     description: Order lifecycle events consumed by Product Catalog.
     messages:
       orderPaid:
-        $ref: "./messages.yml#/components/messages/OrderPaidEvent"
+        $ref: "./messages_choreography.yml#/components/messages/OrderPaidEvent"
     bindings:
       kafka:
         topic: ordering.order.events
@@ -64,9 +64,9 @@ channels:
     description: Results of stock reservation attempts published by Product Catalog.
     messages:
       stockReservationConfirmed:
-        $ref: "./messages.yml#/components/messages/StockReservationConfirmedEvent"
+        $ref: "./messages_choreography.yml#/components/messages/StockReservationConfirmedEvent"
       stockReservationRejected:
-        $ref: "./messages.yml#/components/messages/StockReservationRejectedEvent"
+        $ref: "./messages_choreography.yml#/components/messages/StockReservationRejectedEvent"
     bindings:
       kafka:
         topic: product-catalog.stock.events
@@ -85,7 +85,7 @@ channels:
       partition and receive the standard Spring Kafka dead-letter headers.
     messages:
       orderPaid:
-        $ref: "./messages.yml#/components/messages/OrderPaidEvent"
+        $ref: "./messages_choreography.yml#/components/messages/OrderPaidEvent"
     bindings:
       kafka:
         topic: product-catalog.dlt.ordering.order.events

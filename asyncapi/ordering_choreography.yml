@@ -25,15 +25,15 @@ channels:
     description: Product changes consumed by Ordering to update carts and cached products.
     messages:
       productListed:
-        $ref: "./messages.yml#/components/messages/ProductListedEvent"
+        $ref: "./messages_choreography.yml#/components/messages/ProductListedEvent"
       productDelisted:
-        $ref: "./messages.yml#/components/messages/ProductDelistedEvent"
+        $ref: "./messages_choreography.yml#/components/messages/ProductDelistedEvent"
       productRestocked:
-        $ref: "./messages.yml#/components/messages/ProductRestockedEvent"
+        $ref: "./messages_choreography.yml#/components/messages/ProductRestockedEvent"
       productSoldOut:
-        $ref: "./messages.yml#/components/messages/ProductSoldOutEvent"
+        $ref: "./messages_choreography.yml#/components/messages/ProductSoldOutEvent"
       productPriceChangedV2:
-        $ref: "./messages.yml#/components/messages/ProductPriceChangedEventV2"
+        $ref: "./messages_choreography.yml#/components/messages/ProductPriceChangedEventV2"
     bindings:
       kafka:
         topic: product-catalog.product.events
@@ -49,13 +49,13 @@ channels:
     description: Order lifecycle events published by Ordering.
     messages:
       orderPlaced:
-        $ref: "./messages.yml#/components/messages/OrderPlacedEvent"
+        $ref: "./messages_choreography.yml#/components/messages/OrderPlacedEvent"
       orderPaid:
-        $ref: "./messages.yml#/components/messages/OrderPaidEvent"
+        $ref: "./messages_choreography.yml#/components/messages/OrderPaidEvent"
       orderReady:
-        $ref: "./messages.yml#/components/messages/OrderReadyEvent"
+        $ref: "./messages_choreography.yml#/components/messages/OrderReadyEvent"
       orderCanceled:
-        $ref: "./messages.yml#/components/messages/OrderCanceledEvent"
+        $ref: "./messages_choreography.yml#/components/messages/OrderCanceledEvent"
     bindings:
       kafka:
         topic: ordering.order.events
@@ -71,7 +71,7 @@ channels:
     description: Commands used to complete accepted checkouts asynchronously.
     messages:
       processAcceptedCheckout:
-        $ref: "./messages.yml#/components/messages/ProcessAcceptedCheckoutCommand"
+        $ref: "./messages_choreography.yml#/components/messages/ProcessAcceptedCheckoutCommand"
     bindings:
       kafka:
         topic: ordering.order.commands
@@ -87,9 +87,9 @@ channels:
     description: Invoice results consumed to advance or cancel orders.
     messages:
       invoicePaid:
-        $ref: "./messages.yml#/components/messages/InvoicePaidEvent"
+        $ref: "./messages_choreography.yml#/components/messages/InvoicePaidEvent"
       invoiceCanceled:
-        $ref: "./messages.yml#/components/messages/InvoiceCanceledEvent"
+        $ref: "./messages_choreography.yml#/components/messages/InvoiceCanceledEvent"
     bindings:
       kafka:
         topic: billing.invoice.events
@@ -105,7 +105,7 @@ channels:
     description: Stock reservation confirmations consumed to mark orders as ready.
     messages:
       stockReservationConfirmed:
-        $ref: "./messages.yml#/components/messages/StockReservationConfirmedEvent"
+        $ref: "./messages_choreography.yml#/components/messages/StockReservationConfirmedEvent"
     bindings:
       kafka:
         topic: product-catalog.stock.events
@@ -120,15 +120,15 @@ channels:
     title: Product events dead-letter topic
     messages:
       productListed:
-        $ref: "./messages.yml#/components/messages/ProductListedEvent"
+        $ref: "./messages_choreography.yml#/components/messages/ProductListedEvent"
       productDelisted:
-        $ref: "./messages.yml#/components/messages/ProductDelistedEvent"
+        $ref: "./messages_choreography.yml#/components/messages/ProductDelistedEvent"
       productRestocked:
-        $ref: "./messages.yml#/components/messages/ProductRestockedEvent"
+        $ref: "./messages_choreography.yml#/components/messages/ProductRestockedEvent"
       productSoldOut:
-        $ref: "./messages.yml#/components/messages/ProductSoldOutEvent"
+        $ref: "./messages_choreography.yml#/components/messages/ProductSoldOutEvent"
       productPriceChangedV2:
-        $ref: "./messages.yml#/components/messages/ProductPriceChangedEventV2"
+        $ref: "./messages_choreography.yml#/components/messages/ProductPriceChangedEventV2"
     bindings:
       kafka:
         topic: ordering.dlt.product-catalog.product.events
@@ -144,7 +144,7 @@ channels:
     title: Order commands dead-letter topic
     messages:
       processAcceptedCheckout:
-        $ref: "./messages.yml#/components/messages/ProcessAcceptedCheckoutCommand"
+        $ref: "./messages_choreography.yml#/components/messages/ProcessAcceptedCheckoutCommand"
     bindings:
       kafka:
         topic: ordering.dlt.ordering.order.commands
@@ -160,9 +160,9 @@ channels:
     title: Invoice events dead-letter topic
     messages:
       invoicePaid:
-        $ref: "./messages.yml#/components/messages/InvoicePaidEvent"
+        $ref: "./messages_choreography.yml#/components/messages/InvoicePaidEvent"
       invoiceCanceled:
-        $ref: "./messages.yml#/components/messages/InvoiceCanceledEvent"
+        $ref: "./messages_choreography.yml#/components/messages/InvoiceCanceledEvent"
     bindings:
       kafka:
         topic: ordering.dlt.billing.invoice.events
@@ -178,7 +178,7 @@ channels:
     title: Stock events dead-letter topic
     messages:
       stockReservationConfirmed:
-        $ref: "./messages.yml#/components/messages/StockReservationConfirmedEvent"
+        $ref: "./messages_choreography.yml#/components/messages/StockReservationConfirmedEvent"
     bindings:
       kafka:
         topic: ordering.dlt.product-catalog.stock.events

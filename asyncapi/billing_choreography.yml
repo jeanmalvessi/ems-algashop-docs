@@ -18,7 +18,7 @@ channels:
     description: Order lifecycle events consumed by Billing.
     messages:
       orderPlaced:
-        $ref: "./messages.yml#/components/messages/OrderPlacedEvent"
+        $ref: "./messages_choreography.yml#/components/messages/OrderPlacedEvent"
     bindings:
       kafka:
         topic: ordering.order.events
@@ -34,11 +34,11 @@ channels:
     description: Invoice lifecycle events published and consumed by Billing.
     messages:
       invoiceIssued:
-        $ref: "./messages.yml#/components/messages/InvoiceIssuedEvent"
+        $ref: "./messages_choreography.yml#/components/messages/InvoiceIssuedEvent"
       invoicePaid:
-        $ref: "./messages.yml#/components/messages/InvoicePaidEvent"
+        $ref: "./messages_choreography.yml#/components/messages/InvoicePaidEvent"
       invoiceCanceled:
-        $ref: "./messages.yml#/components/messages/InvoiceCanceledEvent"
+        $ref: "./messages_choreography.yml#/components/messages/InvoiceCanceledEvent"
     bindings:
       kafka:
         topic: billing.invoice.events
@@ -54,7 +54,7 @@ channels:
     description: Stock reservation failures consumed to refund invoice payments.
     messages:
       stockReservationRejected:
-        $ref: "./messages.yml#/components/messages/StockReservationRejectedEvent"
+        $ref: "./messages_choreography.yml#/components/messages/StockReservationRejectedEvent"
     bindings:
       kafka:
         topic: product-catalog.stock.events
@@ -72,7 +72,7 @@ channels:
       encounters a non-retryable failure.
     messages:
       orderPlaced:
-        $ref: "./messages.yml#/components/messages/OrderPlacedEvent"
+        $ref: "./messages_choreography.yml#/components/messages/OrderPlacedEvent"
     bindings:
       kafka:
         topic: billing.dlt.ordering.order.events
@@ -91,7 +91,7 @@ channels:
       or encounters a non-retryable failure.
     messages:
       invoiceIssued:
-        $ref: "./messages.yml#/components/messages/InvoiceIssuedEvent"
+        $ref: "./messages_choreography.yml#/components/messages/InvoiceIssuedEvent"
     bindings:
       kafka:
         topic: billing.dlt.billing.invoice.events
@@ -110,7 +110,7 @@ channels:
       encounters a non-retryable failure.
     messages:
       stockReservationRejected:
-        $ref: "./messages.yml#/components/messages/StockReservationRejectedEvent"
+        $ref: "./messages_choreography.yml#/components/messages/StockReservationRejectedEvent"
     bindings:
       kafka:
         topic: billing.dlt.product-catalog.stock.events
